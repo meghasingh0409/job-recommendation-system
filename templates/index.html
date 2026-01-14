@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Job Recommendation System</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+    <div class="container">
+        <h1>Job Recommendation System</h1>
+        <p class="subtitle">
+            Enter your skills and get job roles that best match your profile
+        </p>
+        <form method="POST">
+            <label>Enter your skills(comma separated):</label><br><br>
+            <input type="text" name="skills" placeholder="Python, HTML, CSS" required>
+            <button type="submit">Get Recommendation</button> 
+        </form>
+        {% if recommendations %}
+            <h2>Recommended Jobs:</h2>
+            <ul>
+                {% for job in recommendations %}
+                    <li>{{ job }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+    
+</body>
+</html>
